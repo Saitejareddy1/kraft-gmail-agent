@@ -43,3 +43,17 @@ kraft-gmail-agent/
 ├── start_app.bat        # Windows one-click launcher
 ├── env.example          # Environment variable template
 └── requirements.txt     # Python dependencies
+
+
+## Architecture
+
+```mermaid
+flowchart LR
+    G[Gmail API] --> B[bot.py]
+    B --> AI[ai_brain.py<br/>Gemini AI]
+    AI --> DB[(SQLite<br/>agent_state.db)]
+    B --> N[notion_sync.py]
+    B --> T[Telegram Bot]
+    DB --> S[server.py<br/>Flask API]
+    S --> UI[dashboard.html<br/>Kanban UI]
+    UI --> APP[tray_app.py<br/>pywebview + pystray]
